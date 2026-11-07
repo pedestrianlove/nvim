@@ -11,7 +11,7 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 -- Sane defaults
-vim.g.have_nerd_font = true
+vim.g.have_nerd_font = false
 vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 vim.o.number = true
 vim.o.relativenumber = true
