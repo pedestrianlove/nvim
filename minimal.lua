@@ -42,11 +42,16 @@ local function gh(repo) return 'https://github.com/' .. repo end
 vim.pack.add({
     -- fzf-lua 及其依賴物件（用於圖示顯示）
     { src = gh 'ibhagwan/fzf-lua' },
+    { src = gh 'stevearc/oil.nvim' },
     
     -- Git 整合插件
     { src = gh 'tpope/vim-fugitive' },
     { src = gh 'neovim/nvim-lspconfig' },
 })
+
+-- Oil.nvim
+require("oil").setup()
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- Fuzzy Search
 fzf = require 'fzf-lua'
@@ -87,4 +92,9 @@ vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'LSP: [G]oto [D]efini
 vim.keymap.set('n', 'gr', fzf.lsp_references, { desc = 'LSP: [G]oto [R]eferences (fzf-lua)' })
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP: Hover Documentation' })
 vim.keymap.set({ 'n', 'x' }, '<leader>ca', vim.lsp.buf.code_action, { desc = 'LSP: [C]ode [A]ction' })
+vim.lsp.config("pyrefly", {
+  cmd_env = {
+    PYREFLY_THREADS = "1",
+  },
+})
 vim.lsp.enable('basedpyright')
